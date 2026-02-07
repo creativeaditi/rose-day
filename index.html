@@ -153,7 +153,7 @@ button:hover {
 <!-- Screen 3: Origami -->
 <div id="origami" class="screen">
   <p>⬇ Click me</p>
-  <img src="https://i.imgur.com/Q9XzvQm.png" class="origami" onclick="openRose()">
+  <img src="origami.png" class="origami" onclick="openRose()">
   <p id="secret" class="message"></p>
   <button onclick="showColors()">NEXT</button>
 </div>
@@ -162,13 +162,13 @@ button:hover {
 <div id="colors" class="screen">
   <h2>Check Every Rose 🌹</h2>
   <div class="roses">
-    <div class="rose red" onclick="msg('Red Rose – My heart chose you, and it will choose you every lifetime.')">Red</div>
-    <div class="rose white" onclick="msg('White Rose – With you, love feels pure, peaceful, and eternal.')">White</div>
-    <div class="rose pink" onclick="msg('Pink Rose – Every smile of yours makes me fall deeper in love.')">Pink</div>
-    <div class="rose yellow" onclick="msg('Yellow Rose – You’re the warmth that lights up my darkest days.')">Yellow</div>
-    <div class="rose orange" onclick="msg('Orange Rose – My soul burns with love and desire just for you.')">Orange</div>
-    <div class="rose lavender" onclick="msg('Lavender Rose – Loving you feels like destiny written in stars.')">Lavender</div>
-  </div>
+    <div class="rose red" onclick="selectRose(this, 'Red Rose – My heart chose you, and it will choose you every lifetime.')">Red</div>
+     <div class="rose white" onclick="selectRose(this, 'White Rose – With you, love feels pure, peaceful, and eternal.')">White</div>
+  <div class="rose pink" onclick="selectRose(this, 'Pink Rose – Every smile of yours makes me fall deeper in love.')">Pink</div>
+  <div class="rose yellow" onclick="selectRose(this, 'Yellow Rose – You’re the warmth that lights up my darkest days.')">Yellow</div>
+  <div class="rose orange" onclick="selectRose(this, 'Orange Rose – My soul burns with love and desire just for you.')">Orange</div>
+  <div class="rose lavender" onclick="selectRose(this, 'Lavender Rose – Loving you feels like destiny written in stars.')">Lavender</div>
+</div>
   <p id="colorMsg" class="message"></p>
   <button onclick="showFinal()">NEXT</button>
 </div>
@@ -236,6 +236,12 @@ if (window.location.search.includes('scene=bouquet')) {
   petals();
 }
 </script>
+function selectRose(element, text) {
+  document.querySelectorAll('.rose').forEach(r => {
+    if (r !== element) r.style.display = 'none'; // hide all others
+  });
+  document.getElementById('colorMsg').innerText = text; // show message
+}
 
 </body>
 </html>
